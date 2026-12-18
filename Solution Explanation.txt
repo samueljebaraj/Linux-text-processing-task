@@ -1,0 +1,92 @@
+Okay, at first- I saw the question and made sure about what are all the stuff i knew to do from the question. 
+Here is I know I can do upon understanding the question,
+1) I can create a text file 
+2) I can add texts to the text file
+3) I can modify the text file
+Only these 3, I knew- But the question doesn't demand only these three. It asks me to edit- but the catch there is, the edit should be based on some condition. I didn't know how to implement condition for a text file. 
+
+Here is what I needed to learn,
+1)Conditioning
+2) Automatic changes based on the condition
+3) Replacing texts
+__________
+Phase 1:
+__________
+I went onto YouTube and researched about the ways of replacing a text in a file in Linux, and I found this super short video.
+
+https://www.youtube.com/watch?v=NpizVaiIrRg
+
+This video taught me three ways
+1) Using Vi editor to replace the words
+2) Using SED operator to replace the words
+3) Using AWK to do the same thing
+
+I wanted to learn something new, other than Vi- So, I took SED and I saw bunch of videos on SED
+__________________________________________
+Phase 2: Understanding the basics of SED
+____________________________________________
+Now that I have made up my mind on what to learn- I went on to the web and searched for SED documentation- I tried reading it, but I felt kind of complicated with all the theories.
+https://www.gnu.org/software/sed/manual/sed.html
+
+So, I went onto YouTube and found a lengthy video on SED basics,
+
+https://www.youtube.com/watch?v=kfjDWygSvnw
+
+Upon watching the video, I understood on how to condition and how to extract lines from a text file and much more.
+Here is the list of things, I learnt,
+
+1) Printing particular amount of line
+2) Printing a line upon a condition
+3) Deleting lines 
+4) Deleting particular sequence of lines
+5)Deleting consecutive lines
+6) Substitution basics
+7) Substitution on various scenarios (like, /i, /g, /a, /c)
+8) Infile edit 
+9) Creating a secure backup before performing the inplace edit
+10) Various nuances  (/d, /!d, /s, &, $, ^)
+_______________________
+Phase 3: (Hands On)
+_______________________
+My question needed two things from me
+1) Create a text file with 10 lines
+2) Replace the word "give with "learning" only when the line has the word "welcome" only from line 5
+
+What are all the questions that I had after learning the concepts
+1) Case sensitive 
+2) If a line has "Welcome, forgive me" then should it replace "Forgive" with "Forlearning"? - Obviously not! So, I have to learn how to tackle this
+
+Solutions I found,
+1)Adding "/i" at the end of the command can easily ignore the case sensitive 
+2)  Learnt "/b " - word boundary from the documentation 
+-------------------------------------------------------------------------------------------------------------------------------------------
+Now, all I needed to do was to write my command,
+____________________________________________________________________________
+sed '5,${/\bwelcome\b/Is/\bgive\b/learning/gI;}' sample.txt > output.txt 
+____________________________________________________________________________
+sed- Stream Editor
+5,$- From line 5 to the end 
+\bwelcome /b- Creating a boundary for the word "welcome"
+/s- Substitution command
+\bgive\b ---> Creating a word boundary for the word "give"; Desires text that wants to be replaced
+/learning---> Replaced text 
+/g- Applies to every match on same line; meaning- global
+I- For ignoring case sensitive 
+{}- Grouping the commands 
+sample.txt ---> Old file
+output.txt ---> New modified file
+
+The Differences bw sample.txt and output.txt
+1)welcome, please give me the note
+2) please give us a short break
+3)welcome to the Linux workshop
+4)we welcome questions and give clear answers
+5)-welcome, give it a try today
+5)+welcome, learning it a try today
+6)do not give up on shell scripting
+7)-welcome aboard, give credit and give feedback
+7)+welcome aboard, learning credit and learning feedback
+8)welcome everyone, please forgive typos in the given file
+9)you are unwelcome to give random guesses
+10)-Welcome home, Give your best every day
+10)+Welcome home, learning your best every day
